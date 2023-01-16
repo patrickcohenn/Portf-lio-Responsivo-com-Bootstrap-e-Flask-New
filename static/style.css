@@ -233,7 +233,7 @@ section#inicio div#arraste a {
 /*--------------------------------------------Inicio menu mobile responsivo --------------------------------------------------*/
 i.menu-mobile {
     position: fixed;
-    color: #fff;
+    color: var(--fontColorPrimary);
     background-color: var(--primaryColor);
     right: 1rem;
     top: 1rem;
