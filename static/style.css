@@ -2,11 +2,11 @@
 
 :root{/*[data-theme='light']*/
     --primaryColor: rgb(2, 17, 36);
-    --secundaryColor: rgb(220, 232, 245);
-    --backColor: rgb(255, 255, 255);
-    --fontColorPrimary: rgb(255, 255, 255);
-    --fontColorSecundary: rgb(0, 0, 0);
-    --borderColor: #149ddd;
+    --secundaryColor: rgb(12, 36, 60); /*rgb(11, 43, 85)*/
+    --backColor: rgb(234, 237, 240);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(252, 246, 246);
+    --borderColor: rgb(124, 140, 156);
 }
 
     
@@ -19,7 +19,10 @@
     --borderColor: #149ddd;
 }
 
-
+.list-group-item{
+    background-color: var(--backColor);
+    color: var(--fontColorPrimary);
+}
 html,
 body {
     font-family: Roboto, Arial;
@@ -216,7 +219,7 @@ section#inicio div#arraste {
 
 section#inicio div#arraste a {
     text-decoration: none;
-    color: #fff;
+    color: var(--fontColorPrimary);
 }
 
 .glass{
@@ -252,6 +255,7 @@ i.menu-mobile {
 .menu-nav-active #header {
     left: 0;
 }
+
 
 @media (max-width: 1024px) {
     #header {
@@ -462,7 +466,13 @@ i.menu-mobile {
 }
     /*----------------------------------------------------Fim da Footer -----------------------------------------------------*/
 
-
+    .darkmod{
+        display: block;
+        position: absolute;
+        top: 10px;
+        left: 5px;
+    }
+    /*<!--Estudar esta parte do cod-->*/
     .dark input[type=checkbox] { /* styling for input element */
         height: 0;
         width: 0;
@@ -474,35 +484,35 @@ i.menu-mobile {
         text-indent: -9999px;
         width: 52px;
         height: 27px;
-        background: #1ba80e;
+        background: var(--secundaryColor);
         float: right;
         border-radius: 100px;
         position: relative;
     }
     
-    label:after { /* styling for labels - on toggle */
+    .dark label:after { /* styling for labels - on toggle */
         content: '';
         position: absolute;
         top: 3px;
         left: 3px;
         width: 20px;
         height: 20px;
-        background: #fff;
+        background: var(--borderColor);
         border-radius: 90px;
         -webkit-transition: 0.3s;
         transition: 0.3s;
     }
     
-    input:checked + label { /* conditional check while toggling */
+    .dark input:checked + label { /* conditional check while toggling */
         background: var(--color-heading);
     }
     
-    input:checked + label:after {
+    .dark input:checked + label:after {
         left: calc(100% - 5px);
         -webkit-transform: translateX(-100%);
                 transform: translateX(-100%);
     }
     
-    label:active:after {
+    .dark label:active:after {
         width: 45px;
     }

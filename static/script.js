@@ -72,7 +72,7 @@ idade.innerHTML = age +" anos"; // Colcoar o valor da constante no site onde tem
 //document.getElementById("idade").innerHTML = '<strong>Eu tenho </strong> ${age} anos'
 /*-------------------------------------------------- Fim Calc Ano ------------------------------------------------------*/
 
-
+//<!--Estudar esta parte do cod-->
 let theme = localStorage.getItem('data-theme');
 const checkbox = document.getElementById("switch");
 const changeThemeToDark = () =>{
@@ -98,4 +98,10 @@ checkbox.addEventListener('change', ()=> {
     }else{
         changeThemeToDark()
     }
+});
+
+navItem.forEach((inos) => {
+    item.addEventListener("click", () => {                          /*Quando tiver um evento de click */
+        console.log("Hello")
+    });
 });
