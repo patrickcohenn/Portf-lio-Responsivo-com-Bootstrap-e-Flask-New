@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
 :root{/*[data-theme='light']*/
-    --primaryColor: rgb(2, 17, 36);
-    --secundaryColor: rgb(12, 36, 60); /*rgb(11, 43, 85)*/
-    --backColor: rgb(234, 237, 240);
+    --primaryColor: rgb(2, 24, 54); /*rgb(4, 57, 117)*/
+    --secundaryColor: rgb(228, 237, 249); /*rgb(11, 43, 85)*/
+    --backColor: rgb(255, 255, 255);
     --fontColorPrimary: rgb(3, 3, 3);
     --fontColorSecundary: rgb(252, 246, 246);
+    --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(124, 140, 156);
 }
 
-    
 :root[data-theme='dark'] {
     --primaryColor: rgb(2, 17, 36);
     --secundaryColor: rgb(11, 43, 85);
@@ -69,7 +69,7 @@ body {
     padding: 0;
     font-weight: 600;
     text-align: center;
-    color: antiquewhite;
+    color: var(--fontColorThird);
 }
 
 #header .profile .social-links a {
@@ -77,7 +77,7 @@ body {
     height: 35px;
     font-size: 1rem;
     background: #212431;
-    color: #fff;
+    color: var(--fontColorSecundary);
     padding: 0.6rem;
     margin-right: 0.5rem;
     border-radius: 50%;
@@ -219,7 +219,7 @@ section#inicio div#arraste {
 
 section#inicio div#arraste a {
     text-decoration: none;
-    color: var(--fontColorPrimary);
+    color: var(--fontColorSecundary);
 }
 
 .glass{
@@ -295,7 +295,7 @@ i.menu-mobile {
 }
 
 *::-webkit-scrollbar-thumb {
-    background-color: #043975;
+    background-color: var(--primaryColor);
     border-radius: 3px;
 }
 
@@ -408,6 +408,28 @@ i.menu-mobile {
 }
 
 /*----------------------------------------------------Fim Botao enviar -----------------------------------------------------*/
+/*-------------------------------------------------- Inicio Footer ------------------------------------------------------*/
+#footer {
+    padding: 15px;
+    color: var(--fontColorThird);
+    font-size: 14px;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    z-index: 9999;
+    background-color: var(--primaryColor);
+    transition: .3s;
+}
+
+@media (max-width:1012px) {
+    #footer {
+        position: static;
+        width: auto;
+        padding: 20px 15px;
+    }
+}
+/*----------------------------------------------------Fim da Footer -----------------------------------------------------*/
 
 @media (max-width: 1860px) {
     .carousel-control-prev {
@@ -432,7 +454,6 @@ i.menu-mobile {
 
     /*----------------------------------------------------Fim Botao enviar -----------------------------------------------------*/
 
-
     /*-------------------------------------------------- Inicio Alerta ------------------------------------------------------*/
     #alerta {
         position: fixed;
@@ -440,31 +461,9 @@ i.menu-mobile {
         top: 30px;
         right: 30px;
     }
-
     /*----------------------------------------------------Fim da Alerta -----------------------------------------------------*/
-    /*-------------------------------------------------- Inicio Footer ------------------------------------------------------*/
-    #footer {
-        padding: 15px;
-        color: var(--fontColorPrimary);
-        font-size: 14px;
-        position: fixed;
-        left: 0;
-        bottom: 0;
-        width: 300px;
-        z-index: 9999;
-        background-color: var(--primaryColor);
-        transition: .3s;
-    }
 
-    @media (max-width:1012px) {
-        #footer {
-            position: static;
-            width: auto;
-            padding: 20px 15px;
-        }
-    }
 }
-    /*----------------------------------------------------Fim da Footer -----------------------------------------------------*/
 
     .darkmod{
         display: block;
