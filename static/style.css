@@ -1,22 +1,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
-:root{/*[data-theme='light']*/
+:root{
     --primaryColor: rgb(2, 24, 54); /*rgb(4, 57, 117)*/
-    --secundaryColor: rgb(228, 237, 249); /*rgb(11, 43, 85)*/
+    --secundaryColor: rgb(149, 191, 245); /*rgb(11, 43, 85)*/
     --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
     --fontColorPrimary: rgb(3, 3, 3);
-    --fontColorSecundary: rgb(252, 246, 246);
+    --fontColorSecundary: rgb(255, 255, 255);
     --fontColorThird: rgb(250, 235, 215);
-    --borderColor: rgb(124, 140, 156);
+    --borderColor: rgb(9, 77, 145); /*rgb(20, 157, 221)*/
+}
+
+:root[data-theme='red']{
+    --primaryColor: rgb(54, 2, 2); /*rgb(4, 57, 117)*/
+    --secundaryColor: rgb(245, 149, 149); /*rgb(11, 43, 85)*/
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(255, 255, 255);
+    --fontColorThird: rgb(239, 215, 250);
+    --borderColor: rgb(145, 9, 9); /*rgb(20, 157, 221)*/
+}
+
+:root[data-theme='light']{
+    --primaryColor: rgb(2, 24, 54); /*rgb(4, 57, 117)*/
+    --secundaryColor: rgb(149, 191, 245); /*rgb(11, 43, 85)*/
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(255, 255, 255);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(9, 77, 145); /*rgb(20, 157, 221)*/
 }
 
 :root[data-theme='dark'] {
-    --primaryColor: rgb(2, 17, 36);
-    --secundaryColor: rgb(11, 43, 85);
-    --backColor: rgb(39, 41, 41);
-    --fontColorPrimary: rgb(163, 166, 168);
-    --fontColorSecundary: rgb(207, 188, 15);
-    --borderColor: #149ddd;
+    --primaryColor: rgb(1, 16, 37);
+    --secundaryColor: rgb(96,96,96);
+    --backColor: rgb(51,51,51);
+    --backColorSecundary: rgb(34,34,34);
+    --fontColorPrimary: rgb(255,255,255);
+    --fontColorSecundary: rgb(192,192,192);
+    --fontColorThird: rgb(128,128,128);
+    --borderColor: rgb(1, 53, 128);
 }
 
 .list-group-item{
@@ -53,12 +78,12 @@ body {
     margin: 15px auto;
     display: block;
     width: 120px;
-    border: 5px solid #0077ff;
+    border: 5px solid var(--borderColor);
     border-radius: 50%;
 }
 
 #header .profile img:hover{
-    background: linear-gradient(to right, #0077ff, #1b62d0,#1b62d0, #0077ff) border-box;
+    background: linear-gradient(to right, var(--primaryColor), var(--secundaryColor), var(--borderColor)) border-box; /* #0077ff, #1b62d0,#1b62d0, #0077ff*/
     border-radius: 50%;
     border: 5px solid transparent;
 }
@@ -69,7 +94,7 @@ body {
     padding: 0;
     font-weight: 600;
     text-align: center;
-    color: var(--fontColorThird);
+    color: var(--fontColorSecundary);
 }
 
 #header .profile .social-links a {
@@ -149,7 +174,7 @@ body {
 .nav-menu a:focus i {
     font-size: 24px;
     padding-right: 0.8rem;
-    color: #6f7180;
+    color: #a8a9b4;
 }
 
 .nav-menu a:hover,
@@ -233,8 +258,8 @@ section#inicio div#arraste a {
 /*--------------------------------------------Inicio menu mobile responsivo --------------------------------------------------*/
 i.menu-mobile {
     position: fixed;
-    color: var(--fontColorPrimary);
-    background-color: var(--primaryColor);
+    color: var(--backColor);
+    background-color: var(--fontColorPrimary);
     right: 1rem;
     top: 1rem;
     font-size: 1.5rem;
@@ -290,8 +315,8 @@ i.menu-mobile {
 
 *::-webkit-scrollbar-track {
     width: 12px;
-    box-shadow: inset 0 0 .3rem var(--secundaryColor);
-    background-color: var(--secundaryColor);
+    box-shadow: inset 0 0 .3rem var(--primaryColor);
+    background-color: var(--backColor);
 }
 
 *::-webkit-scrollbar-thumb {
@@ -313,14 +338,14 @@ i.menu-mobile {
     font-weight: 700;
     margin-top: 20px;
     margin-bottom: 20px;
-    color: var(--primaryColor);
+    color: var(--fontColorPrimary);
 }
 
 .cv .cv-item {
     padding: 0 0 20px 20px;
     /*Sentido horario 0 cima 0 direita 20px baixo 20px esquerda*/
     margin-top: -2px;
-    border-left: 2px solid var(--borderColor);
+    border-left: 2px solid var(--primaryColor);
     position: relative;
 }
 
@@ -329,7 +354,7 @@ i.menu-mobile {
     font-weight: 600;
     text-transform: uppercase;
     font-family: "Poppins", sans-serif;
-    color: var(--primaryColor);
+    color: var(--fontColorSecundary);
     margin-bottom: 10px;
 }
 
@@ -348,7 +373,7 @@ i.menu-mobile {
     left: -9px;
     width: 16px;
     height: 16px;
-    border: 2px solid var(--borderColor);
+    border: 2px solid var(--primaryColor);
     background: var(--backColor);
     border-radius: 50%;
 }
@@ -358,6 +383,7 @@ i.menu-mobile {
 /*-------------------------------------------------- Inicio carousel ------------------------------------------------------*/
 .carousel-control-prev {
     margin-left: -8rem;
+    
 }
 
 .carousel-control-next {
@@ -401,6 +427,10 @@ i.menu-mobile {
 
 
 /*----------------------------------------------------Fim da Animação -----------------------------------------------------*/
+
+.contatomap{
+    color: black;
+}
 
 /*-------------------------------------------------- Inicio Botao enviar ------------------------------------------------------*/
 #btn-enviar-loader {
@@ -483,7 +513,7 @@ i.menu-mobile {
         text-indent: -9999px;
         width: 52px;
         height: 27px;
-        background: var(--secundaryColor);
+        background: var(--primaryColor);
         float: right;
         border-radius: 100px;
         position: relative;
@@ -503,7 +533,7 @@ i.menu-mobile {
     }
     
     .dark input:checked + label { /* conditional check while toggling */
-        background: var(--color-heading);
+        background: var(--primaryColor);
     }
     
     .dark input:checked + label:after {
@@ -515,3 +545,18 @@ i.menu-mobile {
     .dark label:active:after {
         width: 45px;
     }
+
+    #carouselPortfolio{
+        color: black;
+    }
+
+/*------------------------------------------------------------------------------------------------------------------*/
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    background-color: blue;
+    border: none;
+    border-radius: 5px;
+}

@@ -52,7 +52,10 @@
                     <i class="bi bi-twitter"></i>
                 </a>
 
-                <a class="icon icon--twitter checkbox dark"><i class="bi bi-gear"></i></a>
+                <a class="icon icon--twitter checkbox dark"><i class="bi bi-gear bid"  id="Btn-Teste" onclick="myFunction()"></i></a>
+
+                <a class="icon icon--twitter checkbox dark"><i class="bi bi-gear bid" onclick="changeThemeToLight()"></i></a>
+                <button id="Btn-Teste">Clique aqui</button>
             </div>
 
             <!--/*Fim Rede social*/-->
@@ -741,7 +744,7 @@
                 <h2 class="pt-3 pb-3" data-anime="left">Contato</h2>
                 <div class="row">
                     <!--Coluna Esquerda-->
-                    <div class="col-md-5" data-anime="left">
+                    <div class="col-md-5 contatomap" data-anime="left">
                         <div class="card p-5 shadow border-0">
                             <div class="endereco">
                                 <h4><i class="bi bi-geo-alt"></i> Localização:</h4>
@@ -757,12 +760,12 @@
                     <!--Coluna Esquerda-->
 
                     <!--Coluna Direita-->
-                    <div class="col-md-7 mt-4 mt-md-0" data-anime="right">
+                    <div class="col-md-7 mt-4 mt-md-0 " data-anime="right">
                         <div class="car p-5 h-100 shadown border-0">
                             <form class="row g-3" action="/send" method="POST">
                                 <div class="col-md-6">
                                     <label for="name" class="form-label">Nome:</label>
-                                    <input type="text" class="form-control" id="nome" name="nome" placeholder="Digite seu nome" required>
+                                    <input type="text" class="form-control contatoform" id="nome" name="nome" placeholder="Digite seu nome" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="email" class="form-label">Email:</label>

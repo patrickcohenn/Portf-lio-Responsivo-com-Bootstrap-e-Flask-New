@@ -100,8 +100,24 @@ checkbox.addEventListener('change', ()=> {
     }
 });
 
-navItem.forEach((inos) => {
-    item.addEventListener("click", () => {                          /*Quando tiver um evento de click */
-        console.log("Hello")
-    });
+const button = document.getElementById("Btn-Teste");
+const changeThemeToRed = () =>{
+    document.documentElement.setAttribute("data-theme", "red");
+    localStorage.setItem("data-theme", "red");
+    console.log("I give you red");
+};
+
+
+button.addEventListener("click", () => {
+    let dtheme = localStorage.getItem("data-theme");
+    if (dtheme === "red") {
+        changeThemeToLight();
+    } else {
+        changeThemeToRed();
+    }
 });
+
+let dtheme = localStorage.getItem("data-theme");
+if (dtheme === "red") {
+    changeThemeToRed();
+}
