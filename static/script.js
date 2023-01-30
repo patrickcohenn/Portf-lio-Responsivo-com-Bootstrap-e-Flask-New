@@ -112,7 +112,7 @@ button.addEventListener("click", () => {
     let dtheme = localStorage.getItem("data-theme");
     if (dtheme === "red") {
         changeThemeToLight();
-    } else {
+    } else if(dthen ==="") {
         changeThemeToRed();
     }
 });
@@ -121,3 +121,4 @@ let dtheme = localStorage.getItem("data-theme");
 if (dtheme === "red") {
     changeThemeToRed();
 }
+
