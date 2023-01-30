@@ -558,6 +558,6 @@ i.menu-mobile {
     color: var(--fontColorPrimary);
 }
 
-.dropdown ul, li:hover{
-    color: black;
+.dropdown .icon--twitter:hover {
+    background-color: black;
 }
