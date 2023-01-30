@@ -72,53 +72,58 @@ idade.innerHTML = age +" anos"; // Colcoar o valor da constante no site onde tem
 //document.getElementById("idade").innerHTML = '<strong>Eu tenho </strong> ${age} anos'
 /*-------------------------------------------------- Fim Calc Ano ------------------------------------------------------*/
 
-//<!--Estudar esta parte do cod-->
-let theme = localStorage.getItem('data-theme');
-const checkbox = document.getElementById("switch");
-const changeThemeToDark = () =>{
-    document.documentElement.setAttribute("data-theme", "dark")
-    localStorage.setItem("data-theme", "dark")
-    console.log("I give you dark")
-}
 
-const changeThemeToLight = () =>{
-    document.documentElement.setAttribute("data-theme", "light")
-    localStorage.setItem("data-theme", 'light')
-    console.log("I give you light")
-}
-
-if(theme === 'dark'){
-    changeThemeToDark()
-}
-
-checkbox.addEventListener('change', ()=> {
-    let theme = localStorage.getItem('data-theme');
-    if (theme ==='dark'){
-        changeThemeToLight()
-    }else{
-        changeThemeToDark()
-    }
-});
-
-const button = document.getElementById("Btn-Teste");
-const changeThemeToRed = () =>{
+//Neta parte do cogio vou pegar o ID do button para alterar entre lignt e red 
+const button = document.getElementById("Btn-Red");
+//Aqui será criando uma constates para chamar uma função
+const changeThemeToRed = () => {
+    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'red'
     document.documentElement.setAttribute("data-theme", "red");
     localStorage.setItem("data-theme", "red");
     console.log("I give you red");
 };
 
+const button2 = document.getElementById("Btn-Dark");
+const changeThemeToDark = () => {
+    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'dark'
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("data-theme", "dark");
+    console.log("I give you Dark")
+;}
+
+const changeThemeToLight = () => {
+    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'light'
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("data-theme", "light");
+    console.log("I givi you Light")
+}
 
 button.addEventListener("click", () => {
-    let dtheme = localStorage.getItem("data-theme");
+    const dtheme = localStorage.getItem("data-theme");
     if (dtheme === "red") {
         changeThemeToLight();
-    } else if(dthen ==="") {
+    } else {
         changeThemeToRed();
     }
 });
 
+button2.addEventListener("click", () => {
+    const dtheme = localStorage.getItem("data-theme");
+    if(dtheme === "dark") {
+        changeThemeToLight();
+    }else{
+        changeThemeToDark();
+    }
+})
+
 let dtheme = localStorage.getItem("data-theme");
 if (dtheme === "red") {
-    changeThemeToRed();
+changeThemeToRed();
+} else if (dtheme === "dark") {
+changeThemeToDark();
+} else if (dtheme === "green") {
+changeThemeToGreen();
+} else {
+changeThemeToLight();
 }
 
