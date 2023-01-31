@@ -1,10 +1,82 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
+:root{
+    --primaryColor: rgb(1, 46, 83); /*rgb(4, 57, 117)*/
+    --secundaryColor: rgb(76, 137, 223); /*rgb(11, 43, 85)*/
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(27, 27, 27);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
+}
+
+:root[data-theme='orange']{
+    --primaryColor: rgb(0, 0, 0);
+    --secundaryColor: rgb(245, 148, 2);
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(255, 255, 255);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(252, 152, 3);
+}
+
+:root[data-theme='green']{
+    --primaryColor: rgb(2, 41, 28);
+    --secundaryColor: rgb(44, 125, 98);
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(255, 255, 255);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(10, 201, 138);
+}
+
+:root[data-theme='red']{
+    --primaryColor: rgb(54, 2, 2);
+    --secundaryColor: rgb(245, 149, 149);
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(255, 255, 255);
+    --fontColorThird: rgb(239, 215, 250);
+    --borderColor: rgb(145, 9, 9); 
+}
+
+:root[data-theme='light']{
+    --primaryColor: rgb(2, 24, 54); /*rgb(4, 57, 117)*/
+    --secundaryColor: rgb(149, 191, 245); /*rgb(11, 43, 85)*/
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(17, 17, 17);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
+}
+
+:root[data-theme='dark'] {
+    --primaryColor: rgb(1, 16, 37);
+    --secundaryColor: rgb(96,96,96);
+    --backColor: rgb(51,51,51);
+    --backColorSecundary: rgb(34,34,34);
+    --fontColorPrimary: rgb(255,255,255);
+    --fontColorSecundary: rgb(192,192,192);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(1, 53, 128);
+}
+
+.list-group-item{
+    background-color: var(--backColor);
+    color: var(--fontColorPrimary);
+}
 html,
 body {
     font-family: Roboto, Arial;
     width: 100%;
     height: 100%;
+    background-color: var(--backColor);
+    color: var(--fontColorPrimary);
 }
 
 /*--------------------------------------------Inicio da tela asside nav e menu --------------------------------------------*/
@@ -13,7 +85,7 @@ body {
     top: 0;
     left: 0;
     bottom: 0;
-    background: #021124;
+    background: var(--primaryColor);
     overflow-y: auto;
     /*Para não corta conteudo quando mudar o tamanho da tela por este motivo vamos colocar uma altura y automatic */
     width: 300px;
@@ -28,12 +100,12 @@ body {
     margin: 15px auto;
     display: block;
     width: 120px;
-    border: 5px solid #0077ff;
+    border: 5px solid var(--borderColor);
     border-radius: 50%;
 }
 
 #header .profile img:hover{
-    background: linear-gradient(to right, #0077ff, #1b62d0,#1b62d0, #0077ff) border-box;
+    background: linear-gradient(to right, var(--primaryColor), var(--secundaryColor), var(--borderColor)) border-box; /* #0077ff, #1b62d0,#1b62d0, #0077ff*/
     border-radius: 50%;
     border: 5px solid transparent;
 }
@@ -44,7 +116,7 @@ body {
     padding: 0;
     font-weight: 600;
     text-align: center;
-    color: antiquewhite;
+    color: var(--fontColorThird);
 }
 
 #header .profile .social-links a {
@@ -52,7 +124,7 @@ body {
     height: 35px;
     font-size: 1rem;
     background: #212431;
-    color: #fff;
+    color: var(--fontColorThird);
     padding: 0.6rem;
     margin-right: 0.5rem;
     border-radius: 50%;
@@ -68,7 +140,6 @@ body {
 .icon:hover i {
     animation:shake .25s;
 }
-
 
 #header 
 .profile 
@@ -125,7 +196,7 @@ body {
 .nav-menu a:focus i {
     font-size: 24px;
     padding-right: 0.8rem;
-    color: #6f7180;
+    color: #a8a9b4;
 }
 
 .nav-menu a:hover,
@@ -133,7 +204,11 @@ body {
 .nav-menu .active:focus,
 .nav-menu li:hover>a {
     text-decoration: none;
-    color: #fff;
+    color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0px -5px 5px 0px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+    border-radius: 25px;
 }
 
 .nav-menu a:hover i,
@@ -191,16 +266,22 @@ section#inicio div#arraste {
 
 section#inicio div#arraste a {
     text-decoration: none;
-    color: #fff;
+    color: var(--backColor);
 }
 
+.glass{
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 30px 30px 40px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+    border-radius: 25px;
+}
 /*--------------------------------------------Fim da tela de Inicio --------------------------------------------------*/
 
 /*--------------------------------------------Inicio menu mobile responsivo --------------------------------------------------*/
 i.menu-mobile {
     position: fixed;
-    color: #fff;
-    background-color: #021124;
+    color: var(--backColor);
+    background-color: var(--fontColorPrimary);
     right: 1rem;
     top: 1rem;
     font-size: 1.5rem;
@@ -221,6 +302,7 @@ i.menu-mobile {
 .menu-nav-active #header {
     left: 0;
 }
+
 
 @media (max-width: 1024px) {
     #header {
@@ -250,24 +332,25 @@ i.menu-mobile {
 
 /*-------------------------------------------Inicio da estilização do scroll--------------------------------------------------*/
 *::-webkit-scrollbar {
-    width: 10px;
+    width: 12px;
 }
 
 *::-webkit-scrollbar-track {
     width: 12px;
-    box-shadow: inset 0 0 .3rem #021124;
-    background-color: #fff;
+    box-shadow: inset 0 0 .3rem var(--primaryColor);
+    background-color: var(--backColor);
 }
 
 *::-webkit-scrollbar-thumb {
-    background-color: #0a3b7c;
+    background-color: var(--primaryColor);
+    border-radius: 3px;
 }
 
 /*-------------------------------------------Fim da estilização do scroll--------------------------------------------------*/
 
 /*-----------------------------------------Inicio da estilização de cor body-----------------------------------------------*/
 .section-bg {
-    background-color: #dce8f5;
+    background-color: var(--secundaryColor);
 }
 
 /*-------------------------------------------Fim da estilização de cor body------------------------------------------------*/
@@ -277,14 +360,14 @@ i.menu-mobile {
     font-weight: 700;
     margin-top: 20px;
     margin-bottom: 20px;
-    color: #021124;
+    color: var(--fontColorPrimary);
 }
 
 .cv .cv-item {
     padding: 0 0 20px 20px;
     /*Sentido horario 0 cima 0 direita 20px baixo 20px esquerda*/
     margin-top: -2px;
-    border-left: 2px solid #149ddd;
+    border-left: 2px solid var(--primaryColor);
     position: relative;
 }
 
@@ -293,12 +376,12 @@ i.menu-mobile {
     font-weight: 600;
     text-transform: uppercase;
     font-family: "Poppins", sans-serif;
-    color: #021124;
+    color: var(--fontColorSecundary);
     margin-bottom: 10px;
 }
 
 .cv .cv-item h5 {
-    background: #e4edf9;
+    background: var(--secundaryColor);
     padding: 5px 15px;
     display: inline-block;
     font-weight: 600;
@@ -312,8 +395,8 @@ i.menu-mobile {
     left: -9px;
     width: 16px;
     height: 16px;
-    border: 2px solid #149ddd;
-    background: #ffffff;
+    border: 2px solid var(--primaryColor);
+    background: var(--backColor);
     border-radius: 50%;
 }
 
@@ -322,6 +405,7 @@ i.menu-mobile {
 /*-------------------------------------------------- Inicio carousel ------------------------------------------------------*/
 .carousel-control-prev {
     margin-left: -8rem;
+    
 }
 
 .carousel-control-next {
@@ -363,7 +447,41 @@ i.menu-mobile {
     transform: translate3d(0, 0, 0);
 }
 
+
 /*----------------------------------------------------Fim da Animação -----------------------------------------------------*/
+
+.contatomap{
+    color: black;
+}
+
+/*-------------------------------------------------- Inicio Botao enviar ------------------------------------------------------*/
+#btn-enviar-loader {
+    display: none;
+}
+
+/*----------------------------------------------------Fim Botao enviar -----------------------------------------------------*/
+/*-------------------------------------------------- Inicio Footer ------------------------------------------------------*/
+#footer {
+    padding: 15px;
+    color: var(--fontColorThird);
+    font-size: 14px;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    z-index: 9999;
+    background-color: var(--primaryColor);
+    transition: .3s;
+}
+
+@media (max-width:1012px) {
+    #footer {
+        position: static;
+        width: auto;
+        padding: 20px 15px;
+    }
+}
+/*----------------------------------------------------Fim da Footer -----------------------------------------------------*/
 
 @media (max-width: 1860px) {
     .carousel-control-prev {
@@ -388,7 +506,6 @@ i.menu-mobile {
 
     /*----------------------------------------------------Fim Botao enviar -----------------------------------------------------*/
 
-
     /*-------------------------------------------------- Inicio Alerta ------------------------------------------------------*/
     #alerta {
         position: fixed;
@@ -396,28 +513,81 @@ i.menu-mobile {
         top: 30px;
         right: 30px;
     }
-
     /*----------------------------------------------------Fim da Alerta -----------------------------------------------------*/
-    /*-------------------------------------------------- Inicio Footer ------------------------------------------------------*/
-    #footer {
-        padding: 15px;
-        color: aliceblue;
-        font-size: 14px;
-        position: fixed;
-        left: 0;
-        bottom: 0;
-        width: 300px;
-        z-index: 9999;
-        background-color: #021124;
-        transition: .3s;
+
+}
+
+    .darkmod{
+        display: block;
+        position: absolute;
+        top: 10px;
+        left: 5px;
+    }
+    /*<!--Estudar esta parte do cod-->*/
+    .dark input[type=checkbox] { /* styling for input element */
+        height: 0;
+        width: 0;
+        visibility: hidden;
+    }
+    
+    .dark label { /* styling for labels */
+        cursor: pointer;
+        text-indent: -9999px;
+        width: 52px;
+        height: 27px;
+        background: var(--primaryColor);
+        float: right;
+        border-radius: 100px;
+        position: relative;
+    }
+    
+    .dark label:after { /* styling for labels - on toggle */
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        background: var(--borderColor);
+        border-radius: 90px;
+        -webkit-transition: 0.3s;
+        transition: 0.3s;
+    }
+    
+    .dark input:checked + label { /* conditional check while toggling */
+        background: var(--primaryColor);
+    }
+    
+    .dark input:checked + label:after {
+        left: calc(100% - 5px);
+        -webkit-transform: translateX(-100%);
+                transform: translateX(-100%);
+    }
+    
+    .dark label:active:after {
+        width: 45px;
     }
 
-    @media (max-width:1012px) {
-        #footer {
-            position: static;
-            width: auto;
-            padding: 20px 15px;
-        }
+    #carouselPortfolio{
+        color: black;
     }
+
+/*------------------------------------------------------------------------------------------------------------------*/
+
+.drop{
+    border-radius: 20px;
+    background-color: var(--borderColor);
+    padding: 5px;
+    text-align: justify;
+    color: var(--fontColorPrimary);
 }
-    /*----------------------------------------------------Fim da Footer -----------------------------------------------------*/
+
+.drop li{
+    border-radius: 20px;
+}
+.dropdown-toggle{
+    border-radius: 20px;
+    padding: 6px;
+    border: 0;
+    background-color: #212431;
+}

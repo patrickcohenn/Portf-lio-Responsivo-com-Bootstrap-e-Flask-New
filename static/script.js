@@ -47,8 +47,8 @@ const btnEnviar = document.querySelector('#btn-enviar')
 const btnEnviarLoader = document.querySelector('#btn-enviar-loader')
 
 btnEnviar.addEventListener("click", () => {
-    btnEnviarLoader.style.display = 'block';
-    btnEnviar.style.display = 'none';
+btnEnviarLoader.style.display = 'block';
+btnEnviar.style.display = 'none';
 });
 
 /* ------------------------------------ Botao enviar -------------------------------- */
@@ -61,3 +61,117 @@ setTimeout(() => {
     10000 /*10s*/
 );
 /*-------------------------------------------------- Fim Alerta ------------------------------------------------------*/
+
+/*-------------------------------------------------- Inicio Calc Ano ------------------------------------------------------*/
+const nowDay = new Date();
+const birth = new Date('Oct 16 1988 00:00:00'); //Meu aniversário
+const ageDiff = Math.abs(nowDay.getTime() - birth.getTime()); // Caluclando a idade em miles.
+//const age = Math.ceil(ageDiff / (1000*60*60*24*365)); // Este calc ira mostrar o resultado em anos. Arredondamento para cima. 
+const age = Math.trunc(ageDiff/(1000*60*60*24*365)); // Este calc ira mostrar o resultado em anos, Somente a parte interira. 
+idade.innerHTML = age +" anos"; // Colcoar o valor da constante no site onde tem o id = #idade
+//document.getElementById("idade").innerHTML = '<strong>Eu tenho </strong> ${age} anos'
+/*-------------------------------------------------- Fim Calc Ano ------------------------------------------------------*/
+
+
+//Neta parte do cogio vou pegar o ID do button para alterar entre lignt e red 
+const button = document.getElementById("Btn-Red");
+//Aqui será criando uma constates para chamar uma função
+const changeThemeToRed = () => {
+    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'red'
+    document.documentElement.setAttribute("data-theme", "red");
+    localStorage.setItem("data-theme", "red");
+    console.log("I give you red");
+};
+
+const button2 = document.getElementById("Btn-Dark");
+const changeThemeToDark = () => {
+    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'dark'
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("data-theme", "dark");
+    console.log("I give you Dark")
+;}
+
+const button3 = document.getElementById("Btn-Default");
+const changeThemeToDefault = () => {
+    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'light'
+    document.documentElement.setAttribute("data-theme", "");
+    localStorage.setItem("data-theme", "light");
+    console.log("I givi you Light")
+}
+
+const button4 = document.getElementById("Btn-Orange");
+const changeThemeToOrange = () => {
+    document.documentElement.setAttribute("data-theme", "orange");
+    localStorage.setItem("data-theme", "orange");
+    console.log("I givi you orange")
+}
+
+const button5 = document.getElementById("Btn-Green");
+const changeThemeToGreen = () => {
+    document.documentElement.setAttribute("data-theme", "green");
+    localStorage.setItem("data-theme", "green");
+    console.log("I givi you green")
+}
+
+const changeThemeToLight = () => {
+    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'light'
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("data-theme", "light");
+    console.log("I givi you Light")
+}
+
+
+button.addEventListener("click", () => {
+    const dTheme = localStorage.getItem("data-theme");
+    if (dTheme === "red") {
+        changeThemeToLight();
+    } else {
+        changeThemeToRed();
+    }
+});
+
+button2.addEventListener("click", () => {
+    const dTheme = localStorage.getItem("data-theme");
+    if(dTheme === "dark") {
+        changeThemeToLight();
+    }else{
+        changeThemeToDark();
+    }
+})
+
+button3.addEventListener("click", () => {
+    const dTheme = localStorage.getItem("data-theme");
+    if(dTheme != "light"){
+        changeThemeToDefault();
+    }
+})
+
+button4.addEventListener("click", () =>{
+    const dTheme = localStorage.getItem("data-theme");
+    if(dTheme === "orange"){
+        changeThemeToLight();
+    }else{
+        changeThemeToOrange();
+    }
+})
+
+button5.addEventListener("click", () => {
+    const dTheme = localStorage.getItem("data-theme");
+    if(dTheme === "green"){
+        changeThemeToLight();
+    }else{
+        changeThemeToGreen();
+    }
+})
+
+let dTheme = localStorage.getItem("data-theme");
+if (dTheme === "red") {
+changeThemeToRed();
+} else if (dTheme === "dark") {
+changeThemeToDark();
+} else if (dTheme === "green") {
+changeThemeToGreen();
+} else {
+changeThemeToLight();
+}
+
