@@ -1,14 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
 :root{
-    --primaryColor: rgb(2, 24, 54); /*rgb(4, 57, 117)*/
-    --secundaryColor: rgb(149, 191, 245); /*rgb(11, 43, 85)*/
+    --primaryColor: rgb(1, 46, 83); /*rgb(4, 57, 117)*/
+    --secundaryColor: rgb(76, 137, 223); /*rgb(11, 43, 85)*/
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(27, 27, 27);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
+}
+
+:root[data-theme='orange']{
+    --primaryColor: rgb(0, 0, 0);
+    --secundaryColor: rgb(245, 148, 2);
     --backColor: rgb(255, 255, 255);
     --backColorSecundary: rgb(255, 255, 255);
     --fontColorPrimary: rgb(3, 3, 3);
     --fontColorSecundary: rgb(255, 255, 255);
     --fontColorThird: rgb(250, 235, 215);
-    --borderColor: rgb(9, 77, 145); /*rgb(20, 157, 221)*/
+    --borderColor: rgb(252, 152, 3);
+}
+
+:root[data-theme='green']{
+    --primaryColor: rgb(2, 41, 28);
+    --secundaryColor: rgb(44, 125, 98);
+    --backColor: rgb(255, 255, 255);
+    --backColorSecundary: rgb(255, 255, 255);
+    --fontColorPrimary: rgb(3, 3, 3);
+    --fontColorSecundary: rgb(255, 255, 255);
+    --fontColorThird: rgb(250, 235, 215);
+    --borderColor: rgb(10, 201, 138);
 }
 
 :root[data-theme='red']{
@@ -23,14 +45,14 @@
 }
 
 :root[data-theme='light']{
-    --primaryColor: rgb(2, 24, 54);
-    --secundaryColor: rgb(149, 191, 245);
+    --primaryColor: rgb(2, 24, 54); /*rgb(4, 57, 117)*/
+    --secundaryColor: rgb(149, 191, 245); /*rgb(11, 43, 85)*/
     --backColor: rgb(255, 255, 255);
     --backColorSecundary: rgb(255, 255, 255);
     --fontColorPrimary: rgb(3, 3, 3);
-    --fontColorSecundary: rgb(255, 255, 255);
+    --fontColorSecundary: rgb(17, 17, 17);
     --fontColorThird: rgb(250, 235, 215);
-    --borderColor: rgb(9, 77, 145);
+    --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
 }
 
 :root[data-theme='dark'] {
@@ -40,7 +62,7 @@
     --backColorSecundary: rgb(34,34,34);
     --fontColorPrimary: rgb(255,255,255);
     --fontColorSecundary: rgb(192,192,192);
-    --fontColorThird: rgb(128,128,128);
+    --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(1, 53, 128);
 }
 
@@ -94,7 +116,7 @@ body {
     padding: 0;
     font-weight: 600;
     text-align: center;
-    color: var(--fontColorSecundary);
+    color: var(--fontColorThird);
 }
 
 #header .profile .social-links a {
@@ -102,7 +124,7 @@ body {
     height: 35px;
     font-size: 1rem;
     background: #212431;
-    color: var(--fontColorSecundary);
+    color: var(--fontColorThird);
     padding: 0.6rem;
     margin-right: 0.5rem;
     border-radius: 50%;
@@ -244,7 +266,7 @@ section#inicio div#arraste {
 
 section#inicio div#arraste a {
     text-decoration: none;
-    color: var(--fontColorSecundary);
+    color: var(--backColor);
 }
 
 .glass{
@@ -553,11 +575,19 @@ i.menu-mobile {
 /*------------------------------------------------------------------------------------------------------------------*/
 
 .drop{
+    border-radius: 20px;
     background-color: var(--borderColor);
+    padding: 5px;
     text-align: justify;
     color: var(--fontColorPrimary);
 }
 
-.dropdown .icon--twitter:hover {
-    background-color: black;
+.drop li{
+    border-radius: 20px;
+}
+.dropdown-toggle{
+    border-radius: 20px;
+    padding: 6px;
+    border: 0;
+    background-color: #212431;
 }
