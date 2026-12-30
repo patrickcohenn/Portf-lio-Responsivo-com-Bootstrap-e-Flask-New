@@ -9,6 +9,7 @@ menuMobile.addEventListener('click', () =>{
     ? menuMobile.classList.replace("bi-list", 'bi-x')   /*If ternário*/
     : menuMobile.classList.replace("bi-x", "bi-list");  /*If ternário*/
     body.classList.toggle("menu-nav-active")          /*Vai add una class a tag no body*/
+    menuMobile.setAttribute("aria-expanded", body.classList.contains("menu-nav-active"));
 });
 
 /* O icone usa role="button" (não é um <button> nativo), então Enter/Espaço
@@ -28,6 +29,7 @@ navItem.forEach((item) => {
         if (body.classList.contains("menu-nav-active")){            /*If vai conferir se o menu esta como ativo */
             body.classList.remove("menu-nav-active")                /*Se estiver verdadeiro vai reomover o menu-nav-active, fechando o menu*/
             menuMobile.classList.replace("bi-x", "bi-list");        /*no modo mobile vai trocar o icon x para lista*/
+            menuMobile.setAttribute("aria-expanded", "false");
         }
     });
 });
@@ -79,7 +81,7 @@ const birth = new Date('Oct 16 1988 00:00:00'); //Meu aniversário
 const ageDiff = Math.abs(nowDay.getTime() - birth.getTime()); // Caluclando a idade em miles.
 //const age = Math.ceil(ageDiff / (1000*60*60*24*365)); // Este calc ira mostrar o resultado em anos. Arredondamento para cima. 
 const age = Math.trunc(ageDiff/(1000*60*60*24*365.25)); // Este calc ira mostrar o resultado em anos, Somente a parte interira.
-document.getElementById("idade").innerHTML = age +" anos"; // Colcoar o valor da constante no site onde tem o id = #idade
+document.getElementById("idade").textContent = age +" anos"; // Colcoar o valor da constante no site onde tem o id = #idade
 /*-------------------------------------------------- Fim Calc Ano ------------------------------------------------------*/
 
 
@@ -100,11 +102,6 @@ const changeThemeToDark = () => {
 }
 
 const button3 = document.getElementById("Btn-Default");
-const changeThemeToDefault = () => {
-    //Aqui vou mudar um atributo utlizando o documentElement neste caso no CSS modifiando o data-theme e add no fim 'light'
-    document.documentElement.setAttribute("data-theme", "");
-    localStorage.setItem("data-theme", "light");
-}
 
 const button4 = document.getElementById("Btn-Orange");
 const changeThemeToOrange = () => {
@@ -146,7 +143,7 @@ button2.addEventListener("click", () => {
 button3.addEventListener("click", () => {
     const dTheme = localStorage.getItem("data-theme");
     if(dTheme != "light"){
-        changeThemeToDefault();
+        changeThemeToLight();
     }
 })
 

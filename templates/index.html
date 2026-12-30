@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="PT-BR">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -33,7 +33,7 @@
 
 <body>
     <!--  ------------------------------------------------------ Inicio do menu mobile ------------------------------------------------------- -->
-    <i class="bi bi-list menu-mobile" role="button" tabindex="0" aria-label="Alternar menu"></i>
+    <i class="bi bi-list menu-mobile" role="button" tabindex="0" aria-label="Alternar menu" aria-expanded="false"></i>
     <!--  ------------------------------------------------------   Fim do menu mobile  ------------------------------------------------------- -->
     
     <!--  ------------------------------------------------------ Inicio do menu lateral ------------------------------------------------------ -->
@@ -62,11 +62,11 @@
                     <i class="bi bi-gear" aria-hidden="true"></i>
                 </button>
                 <ul class="dropdown-menu drop " >
-                    <li id="Btn-Default"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Default</button></li>
-                    <li id="Btn-Red"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Red</button></li>
-                    <li id="Btn-Dark"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Dark</button></li>
-                    <li id="Btn-Orange"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Orange</button></li>
-                    <li id="Btn-Green"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Green</button></li>
+                    <li><button type="button" id="Btn-Default" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Default</button></li>
+                    <li><button type="button" id="Btn-Red" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Red</button></li>
+                    <li><button type="button" id="Btn-Dark" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Dark</button></li>
+                    <li><button type="button" id="Btn-Orange" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Orange</button></li>
+                    <li><button type="button" id="Btn-Green" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Green</button></li>
                 </ul>
             </div>
             <!--/*Fim Rede social*/-->
@@ -74,22 +74,22 @@
         <nav id="navbar" class="nav-menu">
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="#inicio"><i class="bi bi-house"></i> Inicio</a>
+                    <a class="nav-link" aria-current="page" href="#inicio"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#sobre"><i class="bi bi-person"></i> Sobre</a>
+                    <a class="nav-link" href="#sobre"><i class="bi bi-person" aria-hidden="true"></i> Sobre</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#habilidade"><i class="bi bi-list-check"></i> Habilidades</a>
+                    <a class="nav-link" href="#habilidade"><i class="bi bi-list-check" aria-hidden="true"></i> Habilidades</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#curriculo"><i class="bi bi-file-earmark"></i> Currículo</a>
+                    <a class="nav-link" href="#curriculo"><i class="bi bi-file-earmark" aria-hidden="true"></i> Currículo</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#portifolio"><i class="bi bi-collection"></i> Portfólio</a>
+                    <a class="nav-link" href="#portifolio"><i class="bi bi-collection" aria-hidden="true"></i> Portfólio</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#contatos"><i class="bi bi-envelope"></i> Contatos</a>
+                    <a class="nav-link" href="#contatos"><i class="bi bi-envelope" aria-hidden="true"></i> Contatos</a>
                 </li>
             </ul>
         </nav>
@@ -105,7 +105,7 @@
                 <span id="subtitle" class="text-white text-shadow">Analista TI, Digital Influencer</span>
             </div>
             <div class="col-md-7 d-flex justify-content-end align-items-end ">
-                <div id="arraste"  class="d-flwx align-items-end row">
+                <div id="arraste"  class="d-flex align-items-end row">
                     <a href="#sobre" class="col-4" aria-hidden="true" tabindex="-1"><i class="bi bi-arrow-down text-white pe-2 fs-2" aria-hidden="true"></i></a>
                     <a href="#sobre" class="col-8">Arraste para mais</a>
                 </div>
@@ -421,7 +421,7 @@
         <!-- ------------------------------------------------------ Inicio Curriculo --------------------------------------------------------- -->
         <section id="curriculo" class="mt-5 cv" >
             <div class="container pb-5">
-                <h2 class="pt-3 pb-4"data-anime="left">Currículo</h2>
+                <h2 class="pt-3 pb-4" data-anime="left">Currículo</h2>
                 <div class="row">
                     <div class="col-md-6" >
                         <h3 class="cv-title" data-anime="left">Educação</h3>
@@ -512,7 +512,6 @@
                     <div class="carousel-indicators">
                         <button type="button" data-bs-target="#carouselPortfolio" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
                         <button type="button" data-bs-target="#carouselPortfolio" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                        <!--<button type="button" data-bs-target="#carouselPortfolio" data-bs-slide-to="2" aria-label="Slide 3"></button>-->
                     </div>
                     <div class="carousel-inner">
                         <div class="carousel-item active" data-bs-interval="10000">
@@ -524,8 +523,8 @@
                                             <h5 class="card-title">x-nerd</h5>
                                             <p class="card-text">Projeto inicado como um blog mas hoje com um site de noticias</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary">
-                                                    <i class="bi bi-link-45deg"></i>
+                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary" aria-label="Acessar o site x-nerd">
+                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
                                                 </a>
                                             </div>
                                         </div>
@@ -538,11 +537,11 @@
                                             <h5 class="card-title">Flappy Bird</h5>
                                             <p class="card-text">Recriando Flappy Bird com JavaScript. projeto original no git</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-dark me-3">
-                                                    <i class="bi bi-github"></i>
+                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-dark me-3" aria-label="Ver código do Flappy Bird no GitHub">
+                                                    <i class="bi bi-github" aria-hidden="true"></i>
                                                 </a>
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-primary">
-                                                    <i class="bi bi-link-45deg"></i>
+                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto Flappy Bird">
+                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
                                                 </a>
                                             </div>
                                         </div>
@@ -555,9 +554,9 @@
                                             <h5 class="card-title">reconhecimento facial</h5>
                                             <p class="card-text">reconhecimento facial utilização de uma API. Foco em estudos.</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark"><i class="bi bi-github">
+                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark" aria-label="Ver código do projeto de reconhecimento facial no GitHub"><i class="bi bi-github" aria-hidden="true">
                                                 </i></a>
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
+                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto de reconhecimento facial"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -573,8 +572,8 @@
                                             <h5 class="card-title">x-nerd</h5>
                                             <p class="card-text">Projeto inicado como um blog mas hoje com um site de noticias</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary">
-                                                    <i class="bi bi-link-45deg"></i>
+                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary" aria-label="Acessar o site x-nerd">
+                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
                                                 </a>
                                             </div>
                                         </div>
@@ -587,11 +586,11 @@
                                             <h5 class="card-title">Flappy Bird</h5>
                                             <p class="card-text">Recriando Flappy Bird com JavaScript. projeto original no git</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-dark me-3">
-                                                    <i class="bi bi-github"></i>
+                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-dark me-3" aria-label="Ver código do Flappy Bird no GitHub">
+                                                    <i class="bi bi-github" aria-hidden="true"></i>
                                                 </a>
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-primary">
-                                                    <i class="bi bi-link-45deg"></i>
+                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto Flappy Bird">
+                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
                                                 </a>
                                             </div>
                                         </div>
@@ -604,9 +603,9 @@
                                             <h5 class="card-title">reconhecimento facial</h5>
                                             <p class="card-text">reconhecimento facial utilização de uma API. Foco em estudos.</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark"><i class="bi bi-github">
+                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark" aria-label="Ver código do projeto de reconhecimento facial no GitHub"><i class="bi bi-github" aria-hidden="true">
                                                 </i></a>
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
+                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto de reconhecimento facial"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -638,11 +637,11 @@
                     <div class="col-md-5 contatomap" data-anime="left">
                         <div class="card p-5 shadow border-0">
                             <div class="endereco">
-                                <h4><i class="bi bi-geo-alt"></i> Localização:</h4>
+                                <h4><i class="bi bi-geo-alt" aria-hidden="true"></i> Localização:</h4>
                                 <p>Uberaba - MG</p>
                             </div>
                             <div class="email">
-                                <h4><i class="bi bi-envelope"></i> Email:</h4>
+                                <h4><i class="bi bi-envelope" aria-hidden="true"></i> Email:</h4>
                                 <p>contatopatrickcohenn@gmail.com</p>
                             </div>
                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60080.683706354364!2d-47.984552362515764!3d-19.753339014625315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94bad03162627637%3A0x8e83d9edb0f8e15c!2sUberaba%2C%20MG!5e0!3m2!1spt-BR!2sbr!4v1667829454731!5m2!1spt-BR!2sbr" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-100"></iframe>
@@ -652,8 +651,9 @@
 
                     <!--Coluna Direita-->
                     <div class="col-md-7 mt-4 mt-md-0 " data-anime="right">
-                        <div class="car p-5 h-100 shadown border-0">
+                        <div class="card p-5 h-100 shadow border-0">
                             <form class="row g-3" action="/send" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <div class="col-md-6">
                                     <label for="nome" class="form-label">Nome:</label>
                                     <input type="text" class="form-control contatoform" id="nome" name="nome" placeholder="Digite seu nome" required>
@@ -690,7 +690,7 @@
             {% for category, message in messages %}
                 {% set alertClass = 'success' if category == 'message' else category %}
                 <div  id="alerta" class="alert alert-{{ alertClass }} alert-dismissible fade show" role="alert">
-                    <i class="bi {{ 'bi-check2-circle' if alertClass == 'success' else 'bi-exclamation-triangle' }}"></i>{{ message }}
+                    <i class="bi {{ 'bi-check2-circle' if alertClass == 'success' else 'bi-exclamation-triangle' }} me-2" aria-hidden="true"></i>{{ message }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             {% endfor %}

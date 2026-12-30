@@ -10,6 +10,7 @@
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
     --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 :root[data-theme='orange']{
@@ -22,6 +23,7 @@
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(252, 152, 3);
     --dropTextColor: rgb(3, 3, 3);
+    --dropHoverOverlay: rgba(255, 255, 255, 0.2);
 }
 
 :root[data-theme='green']{
@@ -34,6 +36,7 @@
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(10, 201, 138);
     --dropTextColor: rgb(3, 3, 3);
+    --dropHoverOverlay: rgba(255, 255, 255, 0.2);
 }
 
 :root[data-theme='red']{
@@ -46,6 +49,7 @@
     --fontColorThird: rgb(239, 215, 250);
     --borderColor: rgb(145, 9, 9);
     --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 :root[data-theme='light']{
@@ -58,6 +62,7 @@
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
     --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 :root[data-theme='dark'] {
@@ -70,6 +75,7 @@
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(1, 53, 128);
     --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 .list-group-item{
@@ -136,9 +142,9 @@ body {
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
-    transition-property:    
-        outline-offser, 
-        outline-color, 
+    transition-property:
+        outline-offset,
+        outline-color,
         background-color;
     transition-duration: .25s;
 }
@@ -548,7 +554,7 @@ i.menu-mobile {
 .drop .dropdown-item:hover,
 .drop .dropdown-item:focus{
     color: var(--dropTextColor);
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: var(--dropHoverOverlay);
 }
 .dropdown-toggle{
     border-radius: 20px;
