@@ -7,61 +7,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!--CSS Boot-->
-    <link rel="stylesheet" href="../static/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
     <!--Fim CSS Boot-->
     <!--Css-->
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <!--Fim Css-->
-    <link rel="icon" type="image/png" href="../static/img/asset-15.png">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/asset-15.png') }}">
     <!--icons-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
     <!--Fim Do icons-->
     <title>Patrick Cohenn</title>
+    <script>
+        /* Aplica o tema salvo antes do CSS pintar a página, pra não ter flash
+           do tema errado. Funciona pra qualquer tema salvo (inclusive "orange"). */
+        (function () {
+            try {
+                var theme = localStorage.getItem('data-theme');
+                if (theme) {
+                    document.documentElement.setAttribute('data-theme', theme);
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 
 <body>
     <!--  ------------------------------------------------------ Inicio do menu mobile ------------------------------------------------------- -->
-    <i class="bi bi-list menu-mobile"></i>
+    <i class="bi bi-list menu-mobile" role="button" tabindex="0" aria-label="Alternar menu"></i>
     <!--  ------------------------------------------------------   Fim do menu mobile  ------------------------------------------------------- -->
     
     <!--  ------------------------------------------------------ Inicio do menu lateral ------------------------------------------------------ -->
     <aside id='header'>
         <section class="profile">
-            <!--Estudar esta parte do cod-->
-            <!--<div class="darkmod">
-                <div class="toggle-container dark">
-                    <input type="checkbox" id="switch"/><label for="switch"><i class="bi bi-sunset" >Drak Mod</i></label>
-                </div>  
-            </div>-->
-            <!--Estudar esta parte do cod-->
-            <img src="../static/img/perfil.png" alt="Foto do Patrick">
+            <img src="{{ url_for('static', filename='img/perfil.png') }}" alt="Foto do Patrick">
             <h1>Patrick Cohenn</h1>
             <!--/*Rede social*/-->
             <div class="social-links mt-4 text-center">
-                <a target="_blank" href="https://br.linkedin.com/in/patrickcohenn" class="icon icon--linkedin">
+                <a target="_blank" href="https://br.linkedin.com/in/patrickcohenn" class="icon icon--linkedin" aria-label="LinkedIn">
                     <!--target="_blank" serve para abrir uma pagina em branco-->
-                    <i class="bi bi-linkedin"></i>
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
                 </a>
-                <a target="_blank" href="https://github.com/patrickcohenn" class="icon icon--github">
-                    <i class="bi bi-github"></i>
+                <a target="_blank" href="https://github.com/patrickcohenn" class="icon icon--github" aria-label="GitHub">
+                    <i class="bi bi-github" aria-hidden="true"></i>
                 </a>
-                <a target="_blank" href="https://www.instagram.com/patrickcohenn/" class="icon icon--instagram">
-                    <i class="bi bi-instagram"></i>
+                <a target="_blank" href="https://www.instagram.com/patrickcohenn/" class="icon icon--instagram" aria-label="Instagram">
+                    <i class="bi bi-instagram" aria-hidden="true"></i>
                 </a>
-                <a target="_blank" href="https://twitter.com/patrickcohenn" class="icon icon--twitter">
-                    <i class="bi bi-twitter"></i>
+                <a target="_blank" href="https://twitter.com/patrickcohenn" class="icon icon--twitter" aria-label="Twitter">
+                    <i class="bi bi-twitter" aria-hidden="true"></i>
                 </a>
             </div>
             <div class="dropdown container social-links" style="margin-left: 100px; margin-top: 5px;">
-                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-gear bid"></i>
+                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Configurações de tema">
+                    <i class="bi bi-gear" aria-hidden="true"></i>
                 </button>
                 <ul class="dropdown-menu drop " >
-                    <li class="icon icon--twitter" id="Btn-Default"><a><i class="bi bi-gear bid" ></i></a>Modo Default</li>
-                    <li class="icon icon--twitter" id="Btn-Red"><a><i class="bi bi-gear bid" ></i></a>Modo Red</li>
-                    <li class="icon icon--twitter" id="Btn-Dark"><a><i class="bi bi-gear bid" ></i></a>Modo Dark</li>
-                    <li class="icon icon--twitter" id="Btn-Orange"><a><i class="bi bi-gear bid" ></i></a>Modo Orange</li>
-                    <li class="icon icon--twitter" id="Btn-Green"><a><i class="bi bi-gear bid" ></i></a>Modo Green</li>
+                    <li id="Btn-Default"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Default</button></li>
+                    <li id="Btn-Red"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Red</button></li>
+                    <li id="Btn-Dark"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Dark</button></li>
+                    <li id="Btn-Orange"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Orange</button></li>
+                    <li id="Btn-Green"><button type="button" class="dropdown-item"><i class="bi bi-gear" aria-hidden="true"></i> Modo Green</button></li>
                 </ul>
             </div>
             <!--/*Fim Rede social*/-->
@@ -99,10 +104,10 @@
                 <h2 class="text-white text-shadow">Patrick Cohenn</h2>
                 <span id="subtitle" class="text-white text-shadow">Analista TI, Digital Influencer</span>
             </div>
-            <div href="#sobre" class="col-md-7 d-flex justify-content-end align-items-end ">
+            <div class="col-md-7 d-flex justify-content-end align-items-end ">
                 <div id="arraste"  class="d-flwx align-items-end row">
-                    <a href="#sobre" class="col-4"><i href="#sobre"class="bi bi-arrow-down text-white pe-2 fs-2" aria-hidden="true"></i></a>
-                    <a href="#sobre" class="col-8">Arrate para mais</a>
+                    <a href="#sobre" class="col-4" aria-hidden="true" tabindex="-1"><i class="bi bi-arrow-down text-white pe-2 fs-2" aria-hidden="true"></i></a>
+                    <a href="#sobre" class="col-8">Arraste para mais</a>
                 </div>
             </div>
         </section>  
@@ -122,7 +127,7 @@
             </div>
             <div class="row mt-4">
                 <div class="col-md-4">
-                    <img class="img-fluid shadow img-sobre"  src="../static/img/perfil.png" alt="Foto do Patrick" data-anime="left">
+                    <img class="img-fluid shadow img-sobre"  src="{{ url_for('static', filename='img/perfil.png') }}" alt="Foto do Patrick" data-anime="left">
                 </div>
                 <div class="col-md-8" data-anime="right">
                     <h3>Analista de Suporte Jr</h3>
@@ -199,7 +204,7 @@
                         <!--  Inicio HTML -->
                         <p class="mt-3 mb-0">HTML</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 50%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="HTML: 50%" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
                                 50%
                             </div>
                         </div>
@@ -207,7 +212,7 @@
                         <!--  Inicio CSS -->
                         <p class="mt-3 mb-0">CSS</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 50%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="CSS: 50%" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
                                 50%
                             </div>
                         </div>
@@ -215,7 +220,7 @@
                         <!--  Fim JavaScrip -->
                         <p class="mt-3 mb-0">JavaScrip</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="JavaScrip: 40%" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
                                 40%
                             </div>
                         </div>
@@ -223,7 +228,7 @@
                         <!--  Inicio Java -->
                         <p class="mt-3 mb-0">Java</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Java: 40%" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
                                 40%
                             </div>
                         </div>
@@ -231,7 +236,7 @@
                         <!--  Inicio Python -->
                         <p class="mt-3 mb-0">Python</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Python: 50%" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
                                 50%
                             </div>
                         </div>
@@ -239,7 +244,7 @@
                         <!--  Inicio Git -->
                         <p class="mt-3 mb-0">Git</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 50%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Git: 50%" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
                                 50%
                             </div>
                         </div>
@@ -252,7 +257,7 @@
                         <!--  Inicio Boots -->
                         <p class="mt-3 mb-0">Bootstrap</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Bootstrap: 50%" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
                                 50%
                             </div>
                         </div>
@@ -260,7 +265,7 @@
                         <!--  Inicio Angular -->
                         <p class="mt-3 mb-0">Angular</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Angular: 10%" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
                                 10%
                             </div>
                         </div>
@@ -268,7 +273,7 @@
                         <!--  Inicio ReactJS -->
                         <p class="mt-3 mb-0">ReactJS</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 5%;" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="ReactJS: 5%" style="width: 5%;" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100">
                                 5%
                             </div>
                         </div>
@@ -276,7 +281,7 @@
                         <!--  Inicio NodeJs -->
                         <p class="mt-3 mb-0">NodeJs</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="NodeJs: 10%" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
                                 10%
                             </div>
                         </div>
@@ -284,7 +289,7 @@
                         <!--  Inicio SQL -->
                         <p class="mt-3 mb-0">SQL</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="SQL: 10%" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
                                 10%
                             </div>
                         </div>
@@ -292,7 +297,7 @@
                         <!--  Inicio MySQL -->
                         <p class="mt-3 mb-0">MySQL</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="MySQL: 10%" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
                                 10%
                             </div>
                         </div>
@@ -309,7 +314,7 @@
                         <!-- Inicio Comunicação -->
                         <p class="mt-3 mb-0">Comunicação</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Comunicação: 90%" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                                 90%
                             </div>
                         </div>
@@ -317,7 +322,7 @@
                         <!--  Inicio Flexibilidade E Resiliência -->
                         <p class="mt-3 mb-0">Flexibilidade E Resiliência</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Flexibilidade E Resiliência: 90%" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                                 90%
                             </div>
                         </div>
@@ -325,7 +330,7 @@
                         <!--  Inicio Proatividade -->
                         <p class="mt-3 mb-0">Proatividade</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Proatividade: 75%" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
                                 75%
                             </div>
                         </div>
@@ -333,7 +338,7 @@
                         <!--  Incio Atitude Positiva -->
                         <p class="mt-3 mb-0">Atitude Positiva</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Atitude Positiva: 90%" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                                 90%
                             </div>
                         </div>
@@ -341,7 +346,7 @@
                         <!-- Inicio Liderança  -->
                         <p class="mt-3 mb-0">Liderança</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Liderança: 90%" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                                 90%
                             </div>
                         </div>
@@ -349,7 +354,7 @@
                         <!-- Inicio Criatividade  -->
                         <p class="mt-3 mb-0">Criatividade</p>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Criatividade: 90%" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                                 90%
                             </div>
                         </div>
@@ -361,7 +366,7 @@
                             <!-- Inicio Desenvolvimento da equipe -->
                             <p class="mt-3 mb-0">Desenvolvimento da equipe</p>
                             <div class="progress">
-                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Desenvolvimento da equipe: 90%" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                                     90%
                                 </div>
                             </div>
@@ -369,7 +374,7 @@
                             <!--  Inicio Motivação -->
                             <p class="mt-3 mb-0">Motivação</p>
                             <div class="progress">
-                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Motivação: 80%" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
                                     80%
                                 </div>
                             </div>
@@ -377,7 +382,7 @@
                             <!--  Inicio Influência -->
                             <p class="mt-3 mb-0">Influência</p>
                             <div class="progress">
-                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Influência: 65%" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
                                     65%
                                 </div>
                             </div>
@@ -385,7 +390,7 @@
                             <!--  Incio Capacidade de tomar decisões -->
                             <p class="mt-3 mb-0">Capacidade de tomar decisões</p>
                             <div class="progress">
-                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Capacidade de tomar decisões: 90%" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                                     90%
                                 </div>
                             </div>
@@ -393,15 +398,15 @@
                             <!-- Inicio Conhecimento político e cultural  -->
                             <p class="mt-3 mb-0">Conhecimento político e cultural</p>
                             <div class="progress">
-                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
-                                    960%
+                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Conhecimento político e cultural: 60%" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                                    60%
                                 </div>
                             </div>
                             <!-- Fim Conhecimento político e cultural  -->
                             <!-- Inicio Coaching  -->
                             <p class="mt-3 mb-0">Coaching</p>
                             <div class="progress">
-                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Example with label" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" role="progressbar" data-anime="left" aria-label="Coaching: 75%" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
                                     75%
                                 </div>
                             </div>
@@ -503,106 +508,6 @@
         <section id="portifolio" class="section-bg mt-5">
             <div class="container pb-5 pt-5" data-anime="up">
                 <h2 class="pb-4">Portfólio</h2>
-                <!--<div id="carouselPortifolio" class="carousel carousel-dark slide" data-bs-ride="carousel">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#carouselPortifolio" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#carouselPortifolio" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                        <button type="button" data-bs-target="#carouselPortifolio" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                    </div>
-                    <div class="carousel-inner">
-                        <div class="carousel-item active" data-bs-interval="10000">
-                            <div class="row row-cols-1 row-cols-md-3 g-4">
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="../static/img/blog.png" class="card-img-top" alt="Blog X-Nerd">
-                                        <div class="card-body">
-                                            <h5 class="card-title">x-nerd</h5>
-                                            <p class="card-text">Projeto pessoal. Blog de noticias com tematica nerd.</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwibxN_13ZT7AhVuppUCHahlAPUQFnoECBMQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="../static/img/plataforma-gen.png" class="card-img-top" alt="Git">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Git</h5>
-                                            <p class="card-text">Repositorio Git</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwibxN_13ZT7AhVuppUCHahlAPUQFnoECBMQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="../static/img/pokedex.png" class="card-img-top" alt="Blog X-Nerd">
-                                        <div class="card-body">
-                                            <h5 class="card-title">x-nerd</h5>
-                                            <p class="card-text">Projeto pessoal. Blog de noticias com tematica nerd.</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwibxN_13ZT7AhVuppUCHahlAPUQFnoECBMQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    <div class="carousel-item" data-bs-interval="2000">
-                        <div class="row row-cols-1 row-cols-md-3 g-4">
-                            <div class="col">
-                                <div class="card">
-                                    <img src="../static/img/blog.png" class="card-img-top" alt="Blog X-Nerd">
-                                    <div class="card-body">
-                                        <h5 class="card-title">x-nerd</h5>
-                                        <p class="card-text">Projeto pessoal. Blog de noticias com tematica nerd.</p>
-                                        <div class="d-flex justify-content-center">
-                                            <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwibxN_13ZT7AhVuppUCHahlAPUQFnoECBMQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card">
-                                    <img src="../static/img/plataforma-gen.png" class="card-img-top" alt="Git">
-                                    <div class="card-body">
-                                        <h5 class="card-title">Git</h5>
-                                        <p class="card-text">Repositorio Git</p>
-                                        <div class="d-flex justify-content-center">
-                                            <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwibxN_13ZT7AhVuppUCHahlAPUQFnoECBMQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card">
-                                    <img src="../static/img/pokedex.png" class="card-img-top" alt="Blog X-Nerd">
-                                    <div class="card-body">
-                                        <h5 class="card-title">x-nerd</h5>
-                                        <p class="card-text">Projeto pessoal. Blog de noticias com tematica nerd.</p>
-                                        <div class="d-flex justify-content-center">
-                                            <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwibxN_13ZT7AhVuppUCHahlAPUQFnoECBMQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary"><i class="bi bi-link-45deg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                    </div>
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPortifolio" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselPortifolio" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>-->
-
                 <div id="carouselPortfolio" class="carousel carousel-dark slide" data-bs-ride="carousel">
                     <div class="carousel-indicators">
                         <button type="button" data-bs-target="#carouselPortfolio" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -614,12 +519,12 @@
                             <div class="row row-cols-1 row-cols-md-3 g-4">
                                 <div class="col">
                                     <div class="card">
-                                        <img src="../static/img/blog.png" class="card-img-top" alt="X-Nerd">
+                                        <img src="{{ url_for('static', filename='img/blog.png') }}" class="card-img-top" alt="Captura de tela do site x-nerd">
                                         <div class="card-body">
                                             <h5 class="card-title">x-nerd</h5>
                                             <p class="card-text">Projeto inicado como um blog mas hoje com um site de noticias</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi3o9q9-pv7AhWGppUCHX-sB2wQFnoECBQQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary">
+                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary">
                                                     <i class="bi bi-link-45deg"></i>
                                                 </a>
                                             </div>
@@ -628,7 +533,7 @@
                                 </div>
                                 <div class="col">
                                     <div class="card">
-                                        <img src="../static/img/Flappy Bir.png" class="card-img-top" alt="Test1">
+                                        <img src="{{ url_for('static', filename='img/flappy-bird.png') }}" class="card-img-top" alt="Captura de tela do jogo Flappy Bird recriado em JavaScript">
                                         <div class="card-body">
                                             <h5 class="card-title">Flappy Bird</h5>
                                             <p class="card-text">Recriando Flappy Bird com JavaScript. projeto original no git</p>
@@ -645,9 +550,9 @@
                                 </div>
                                 <div class="col">
                                     <div class="card">
-                                        <img src="../static/img/reconhecimento-facial.png" class="card-img-top" alt="Blog">
+                                        <img src="{{ url_for('static', filename='img/reconhecimento-facial.png') }}" class="card-img-top" alt="Captura de tela do projeto de reconhecimento facial">
                                         <div class="card-body">
-                                            <h5>reconhecimento facial</h5>
+                                            <h5 class="card-title">reconhecimento facial</h5>
                                             <p class="card-text">reconhecimento facial utilização de uma API. Foco em estudos.</p>
                                             <div class="d-flex justify-content-center">
                                                 <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark"><i class="bi bi-github">
@@ -657,27 +562,18 @@
                                         </div>
                                     </div>
                                 </div>
-                                <!--<div class="col">
-                                    <div class="card">
-                                        <img src="../" class="card-img-top" alt="...">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
-                                            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                                        </div>
-                                    </div>
-                                </div>-->
                             </div>
                         </div>
-                        <div class="carousel-item" data-bs-interval="2000">
+                        <div class="carousel-item" data-bs-interval="10000">
                             <div class="row row-cols-1 row-cols-md-3 g-4">
                                 <div class="col">
                                     <div class="card">
-                                        <img src="../static/img/plataforma-gen.png" class="card-img-top" alt="X-Nerd">
+                                        <img src="{{ url_for('static', filename='img/plataforma-gen.png') }}" class="card-img-top" alt="Captura de tela do site x-nerd">
                                         <div class="card-body">
-                                            <h5 class="card-title">x-nerd 2º (test)</h5>
+                                            <h5 class="card-title">x-nerd</h5>
                                             <p class="card-text">Projeto inicado como um blog mas hoje com um site de noticias</p>
                                             <div class="d-flex justify-content-center">
-                                                <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi3o9q9-pv7AhWGppUCHX-sB2wQFnoECBQQAQ&url=https%3A%2F%2Fxnerd.com.br%2F&usg=AOvVaw3AhpmZtsXMNFw32EU4f1tz" target="_blank" class="btn btn-outline-primary">
+                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary">
                                                     <i class="bi bi-link-45deg"></i>
                                                 </a>
                                             </div>
@@ -686,9 +582,9 @@
                                 </div>
                                 <div class="col">
                                     <div class="card">
-                                        <img src="../static/img/Flappy Bir.png" class="card-img-top" alt="Test1">
+                                        <img src="{{ url_for('static', filename='img/flappy-bird.png') }}" class="card-img-top" alt="Captura de tela do jogo Flappy Bird recriado em JavaScript">
                                         <div class="card-body">
-                                            <h5 class="card-title">Flappy Bird 2º (test)</h5>
+                                            <h5 class="card-title">Flappy Bird</h5>
                                             <p class="card-text">Recriando Flappy Bird com JavaScript. projeto original no git</p>
                                             <div class="d-flex justify-content-center">
                                                 <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-dark me-3">
@@ -703,9 +599,9 @@
                                 </div>
                                 <div class="col">
                                     <div class="card">
-                                        <img src="../static/img/reconhecimento-facial.png" class="card-img-top" alt="Blog">
+                                        <img src="{{ url_for('static', filename='img/reconhecimento-facial.png') }}" class="card-img-top" alt="Captura de tela do projeto de reconhecimento facial">
                                         <div class="card-body">
-                                            <h5>reconhecimento facial 2º (test)</h5>
+                                            <h5 class="card-title">reconhecimento facial</h5>
                                             <p class="card-text">reconhecimento facial utilização de uma API. Foco em estudos.</p>
                                             <div class="d-flex justify-content-center">
                                                 <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark"><i class="bi bi-github">
@@ -715,19 +611,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <!--<div class="col">
-                                    <div class="card">
-                                        <img src="../" class="card-img-top" alt="...">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
-                                            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                                        </div>
-                                    </div>
-                                </div>-->
                             </div>
                         </div>
-                        <!--<div class="carousel-item">
-                        </div>-->
                     </div>
                     <!--Bot.-->
                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselPortfolio" data-bs-slide="prev">
@@ -770,7 +655,7 @@
                         <div class="car p-5 h-100 shadown border-0">
                             <form class="row g-3" action="/send" method="POST">
                                 <div class="col-md-6">
-                                    <label for="name" class="form-label">Nome:</label>
+                                    <label for="nome" class="form-label">Nome:</label>
                                     <input type="text" class="form-control contatoform" id="nome" name="nome" placeholder="Digite seu nome" required>
                                 </div>
                                 <div class="col-md-6">
@@ -779,7 +664,7 @@
                                 </div>
                                 <div class="col-12">
                                     <label for="mensagem" class="form-label">Mensagem: </label>
-                                    <textarea type="text" class="form-control" id="mensagem" name="mensagem" rows="10" placeholder="Digite sua mensagem" required></textarea>
+                                    <textarea class="form-control" id="mensagem" name="mensagem" rows="10" placeholder="Digite sua mensagem" required></textarea>
                                 </div>
                                 <div class="col-12 d-flex justify-content-center mt-4">
                                     <button id="btn-enviar" type="submit" class="btn btn-primary">
@@ -798,20 +683,14 @@
             </div>
         </section>
         <!-- -------------------------------------------------------- Fim Contato ---------------------------------------------------------- -->
-        <!-- -------------------------------------------------------- Incio Insta ---------------------------------------------------------- -->
-        <section class="section-bg" style="display:none">
-            <!-- LightWidget WIDGET -->
-            <script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script>
-            <iframe src="//lightwidget.com/widgets/eef051c2e3ed5272a46ac08ab5716877.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
-        </section>
-        <!-- -------------------------------------------------------- Fim do insta---------------------------------------------------------- -->
         <!-- -------------------------------------------------------- Incio Alerta ---------------------------------------------------------- -->
         <section>
-            {% with messages = get_flashed_messages() %}
+            {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-            {% for message in messages %}
-                <div  id="alerta" class="alert alert-success alert-dismissible fade show" role="alert">
-                    <i class="bi bi-check2-circle"></i>{{ message }}
+            {% for category, message in messages %}
+                {% set alertClass = 'success' if category == 'message' else category %}
+                <div  id="alerta" class="alert alert-{{ alertClass }} alert-dismissible fade show" role="alert">
+                    <i class="bi {{ 'bi-check2-circle' if alertClass == 'success' else 'bi-exclamation-triangle' }}"></i>{{ message }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             {% endfor %}
@@ -832,9 +711,8 @@
         
     </footer>
     <!--  ----------------------------------------------------------- Fim do Footer ------------------------------------------------------------- -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
-    <script src="../static/bootstrap/js/bootstrap.esm.min.js"></script>
-    <script src="../static/script.js"></script>
+    <script src="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 
 </html>
