@@ -6,7 +6,6 @@ from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
 import os
 import re
-import secrets
 import socket
 
 load_dotenv()
@@ -14,11 +13,14 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
 if not app.secret_key:
-    app.logger.warning(
-        "SECRET_KEY não definida: gerando uma chave só para este processo. "
-        "Sessão/flash messages não vão sobreviver a um restart ou a mais de um worker."
+    # Com mais de um worker do gunicorn, cada processo geraria uma chave
+    # diferente sem isso — sessão, CSRF e flash messages quebrariam de forma
+    # intermitente sempre que duas requisições do mesmo visitante caíssem em
+    # workers diferentes. Por isso falha no start em vez de só avisar.
+    raise RuntimeError(
+        "SECRET_KEY não definida. Configure essa variável de ambiente antes de "
+        "rodar o app (veja .env.example para como gerar uma)."
     )
-    app.secret_key = secrets.token_hex(32)
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
 mail_settings = {
@@ -84,6 +86,10 @@ def send():
 
                 '''
         )
+        # setdefaulttimeout é global ao processo (não por-thread/conexão): só é seguro
+        # porque os workers do gunicorn são sync (1 request por vez, sem outra chamada
+        # de rede concorrente). Se o worker-class virar threaded/async no futuro, isso
+        # precisa ser revisto.
         previous_timeout = socket.getdefaulttimeout()
         socket.setdefaulttimeout(10)
         try:
