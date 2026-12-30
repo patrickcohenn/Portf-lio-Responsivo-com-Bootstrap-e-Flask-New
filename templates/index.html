@@ -508,108 +508,15 @@
         <section id="portifolio" class="section-bg mt-5">
             <div class="container pb-5 pt-5" data-anime="up">
                 <h2 class="pb-4">Portfólio</h2>
-                <div id="carouselPortfolio" class="carousel carousel-dark slide" data-bs-ride="carousel">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#carouselPortfolio" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#carouselPortfolio" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    </div>
-                    <div class="carousel-inner">
-                        <div class="carousel-item active" data-bs-interval="10000">
-                            <div class="row row-cols-1 row-cols-md-3 g-4">
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="{{ url_for('static', filename='img/blog.png') }}" class="card-img-top" alt="Captura de tela do site x-nerd">
-                                        <div class="card-body">
-                                            <h5 class="card-title">x-nerd</h5>
-                                            <p class="card-text">Projeto inicado como um blog mas hoje com um site de noticias</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary" aria-label="Acessar o site x-nerd">
-                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
+                <div id="carouselPortfolio" class="carousel carousel-dark slide">
+                    <div class="carousel-indicators" id="portfolioIndicators"></div>
+                    <div class="carousel-inner" id="portfolioInner">
+                        <div class="carousel-item active">
+                            <div class="text-center py-5">
+                                <div class="spinner-border" role="status">
+                                    <span class="visually-hidden">Carregando projetos...</span>
                                 </div>
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="{{ url_for('static', filename='img/flappy-bird.png') }}" class="card-img-top" alt="Captura de tela do jogo Flappy Bird recriado em JavaScript">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Flappy Bird</h5>
-                                            <p class="card-text">Recriando Flappy Bird com JavaScript. projeto original no git</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-dark me-3" aria-label="Ver código do Flappy Bird no GitHub">
-                                                    <i class="bi bi-github" aria-hidden="true"></i>
-                                                </a>
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto Flappy Bird">
-                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="{{ url_for('static', filename='img/reconhecimento-facial.png') }}" class="card-img-top" alt="Captura de tela do projeto de reconhecimento facial">
-                                        <div class="card-body">
-                                            <h5 class="card-title">reconhecimento facial</h5>
-                                            <p class="card-text">reconhecimento facial utilização de uma API. Foco em estudos.</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark" aria-label="Ver código do projeto de reconhecimento facial no GitHub"><i class="bi bi-github" aria-hidden="true">
-                                                </i></a>
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto de reconhecimento facial"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <div class="row row-cols-1 row-cols-md-3 g-4">
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="{{ url_for('static', filename='img/plataforma-gen.png') }}" class="card-img-top" alt="Captura de tela do site x-nerd">
-                                        <div class="card-body">
-                                            <h5 class="card-title">x-nerd</h5>
-                                            <p class="card-text">Projeto inicado como um blog mas hoje com um site de noticias</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://xnerd.com.br/" target="_blank" class="btn btn-outline-primary" aria-label="Acessar o site x-nerd">
-                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="{{ url_for('static', filename='img/flappy-bird.png') }}" class="card-img-top" alt="Captura de tela do jogo Flappy Bird recriado em JavaScript">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Flappy Bird</h5>
-                                            <p class="card-text">Recriando Flappy Bird com JavaScript. projeto original no git</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-dark me-3" aria-label="Ver código do Flappy Bird no GitHub">
-                                                    <i class="bi bi-github" aria-hidden="true"></i>
-                                                </a>
-                                                <a href="https://github.com/patrickcohenn/JavaScript-Criando-um-Flappy-Bird" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto Flappy Bird">
-                                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="card">
-                                        <img src="{{ url_for('static', filename='img/reconhecimento-facial.png') }}" class="card-img-top" alt="Captura de tela do projeto de reconhecimento facial">
-                                        <div class="card-body">
-                                            <h5 class="card-title">reconhecimento facial</h5>
-                                            <p class="card-text">reconhecimento facial utilização de uma API. Foco em estudos.</p>
-                                            <div class="d-flex justify-content-center">
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-dark" aria-label="Ver código do projeto de reconhecimento facial no GitHub"><i class="bi bi-github" aria-hidden="true">
-                                                </i></a>
-                                                <a href="https://github.com/patrickcohenn/Reconhecimento-Facial" target="_blank" class="btn btn-outline-primary" aria-label="Abrir o projeto de reconhecimento facial"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <p class="mt-3 mb-0">Carregando projetos do GitHub...</p>
                             </div>
                         </div>
                     </div>
