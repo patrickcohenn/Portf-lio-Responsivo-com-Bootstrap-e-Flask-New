@@ -40,6 +40,38 @@ limiter = Limiter(get_remote_address, app=app, storage_uri="memory://", default_
 
 EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 
+# CSP calibrada pelos recursos externos que o site realmente usa hoje:
+# Google Fonts (style.css), ícones via CDN jsdelivr, iframe do Google Maps
+# e a busca de projetos no GitHub (script.js). Sem 'unsafe-inline' em
+# script-src — por isso o script de tema virou arquivo externo. style-src
+# precisa de 'unsafe-inline' porque o HTML tem vários atributos style=""
+# (removê-los seria um refactor grande à parte); isso ainda deixa
+# script-src, que é o que importa contra XSS, estrito.
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; "
+    "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; "
+    "img-src 'self' data: https://raw.githubusercontent.com https://opengraph.githubassets.com; "
+    "connect-src 'self' https://api.github.com; "
+    "frame-src https://www.google.com; "
+    "frame-ancestors 'none'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'"
+)
+
+
+@app.after_request
+def set_security_headers(response):
+    response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return response
+
+
 class Contato:
     def __init__(self, nome, email, mensagem):
         self.nome = nome
