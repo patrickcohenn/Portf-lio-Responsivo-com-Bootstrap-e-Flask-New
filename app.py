@@ -35,6 +35,9 @@ mail_settings = {
 app.config.update(mail_settings)
 mail = Mail(app)
 csrf = CSRFProtect(app)
+# Manda X-RateLimit-* nas respostas, incluindo Retry-After no 429. Precisa vir
+# antes de criar o Limiter: ele lê esse config na hora do init_app.
+app.config["RATELIMIT_HEADERS_ENABLED"] = True
 # Sem Redis configurado: o limite é por worker do gunicorn, não compartilhado entre eles.
 limiter = Limiter(get_remote_address, app=app, storage_uri="memory://", default_limits=[])
 
@@ -70,6 +73,42 @@ def set_security_headers(response):
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
+
+
+def _pagina_erro(codigo, icone, mensagem):
+    return render_template('erro.html', codigo=codigo, icone=icone, mensagem=mensagem), codigo
+
+
+@app.errorhandler(400)
+def erro_400(e):
+    return _pagina_erro(400, 'bi-exclamation-triangle',
+        'O pedido não pôde ser entendido — pode ser que o formulário tenha expirado. Volte e tente de novo.')
+
+
+@app.errorhandler(404)
+def erro_404(e):
+    return _pagina_erro(404, 'bi-signpost-split', 'Essa página não existe ou foi movida.')
+
+
+@app.errorhandler(413)
+def erro_413(e):
+    return _pagina_erro(413, 'bi-exclamation-triangle', 'O conteúdo enviado é grande demais.')
+
+
+@app.errorhandler(429)
+def erro_429(e):
+    limite = getattr(e, 'description', None)
+    mensagem = 'Muitas tentativas em pouco tempo. Tente novamente mais tarde.'
+    if limite:
+        mensagem = f'Muitas tentativas em pouco tempo (limite: {limite}). Tente novamente mais tarde.'
+    return _pagina_erro(429, 'bi-hourglass-split', mensagem)
+
+
+@app.errorhandler(500)
+def erro_500(e):
+    app.logger.exception('Erro interno não tratado')
+    return _pagina_erro(500, 'bi-exclamation-octagon',
+        'Algo deu errado do nosso lado. Já estamos cientes e tentando corrigir.')
 
 
 class Contato:
