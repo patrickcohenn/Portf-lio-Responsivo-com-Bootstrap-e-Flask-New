@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, request, flash
+from flask import Flask, render_template, redirect, request, flash, g
 from flask_mail import Mail, Message
 from flask_wtf import CSRFProtect
 from flask_limiter import Limiter
@@ -122,8 +122,12 @@ def index():
     return render_template('index.html')
 
 @app.route('/send', methods=['POST'])
-@limiter.limit("5 per hour")
+# Só conta no limite quando passa da validação — campo vazio ou e-mail mal
+# formatado (inclusive por quem tem JS desligado, sem a validação do HTML5)
+# não deveria gastar as 5 tentativas/hora de quem só errou de digitar.
+@limiter.limit("5 per hour", deduct_when=lambda response: getattr(g, "conta_no_limite", True))
 def send():
+    g.conta_no_limite = False
     nome = re.sub(r'[\r\n]+', ' ', request.form.get("nome", "")).strip()
     email = re.sub(r'[\r\n]+', ' ', request.form.get("email", "")).strip()
     mensagem = request.form.get("mensagem", "").strip()
@@ -135,6 +139,8 @@ def send():
     if not EMAIL_RE.match(email):
         flash('Digite um e-mail válido.', 'danger')
         return redirect('/')
+
+    g.conta_no_limite = True
 
     recipients = list(dict.fromkeys([
         "patrickcohenn@gmail.com",
