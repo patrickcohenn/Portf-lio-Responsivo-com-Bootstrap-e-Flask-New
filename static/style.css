@@ -9,6 +9,8 @@
     --fontColorSecundary: rgb(27, 27, 27);
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
+    --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 :root[data-theme='orange']{
@@ -20,6 +22,8 @@
     --fontColorSecundary: rgb(255, 255, 255);
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(252, 152, 3);
+    --dropTextColor: rgb(3, 3, 3);
+    --dropHoverOverlay: rgba(255, 255, 255, 0.2);
 }
 
 :root[data-theme='green']{
@@ -31,6 +35,8 @@
     --fontColorSecundary: rgb(255, 255, 255);
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(10, 201, 138);
+    --dropTextColor: rgb(3, 3, 3);
+    --dropHoverOverlay: rgba(255, 255, 255, 0.2);
 }
 
 :root[data-theme='red']{
@@ -41,7 +47,9 @@
     --fontColorPrimary: rgb(3, 3, 3);
     --fontColorSecundary: rgb(255, 255, 255);
     --fontColorThird: rgb(239, 215, 250);
-    --borderColor: rgb(145, 9, 9); 
+    --borderColor: rgb(145, 9, 9);
+    --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 :root[data-theme='light']{
@@ -53,6 +61,8 @@
     --fontColorSecundary: rgb(17, 17, 17);
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(9, 95, 217); /*rgb(20, 157, 221)*/
+    --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 :root[data-theme='dark'] {
@@ -64,6 +74,8 @@
     --fontColorSecundary: rgb(192,192,192);
     --fontColorThird: rgb(250, 235, 215);
     --borderColor: rgb(1, 53, 128);
+    --dropTextColor: rgb(255, 255, 255);
+    --dropHoverOverlay: rgba(0, 0, 0, 0.25);
 }
 
 .list-group-item{
@@ -130,9 +142,9 @@ body {
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
-    transition-property:    
-        outline-offser, 
-        outline-color, 
+    transition-property:
+        outline-offset,
+        outline-color,
         background-color;
     transition-duration: .25s;
 }
@@ -517,57 +529,6 @@ i.menu-mobile {
 
 }
 
-    .darkmod{
-        display: block;
-        position: absolute;
-        top: 10px;
-        left: 5px;
-    }
-    /*<!--Estudar esta parte do cod-->*/
-    .dark input[type=checkbox] { /* styling for input element */
-        height: 0;
-        width: 0;
-        visibility: hidden;
-    }
-    
-    .dark label { /* styling for labels */
-        cursor: pointer;
-        text-indent: -9999px;
-        width: 52px;
-        height: 27px;
-        background: var(--primaryColor);
-        float: right;
-        border-radius: 100px;
-        position: relative;
-    }
-    
-    .dark label:after { /* styling for labels - on toggle */
-        content: '';
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        width: 20px;
-        height: 20px;
-        background: var(--borderColor);
-        border-radius: 90px;
-        -webkit-transition: 0.3s;
-        transition: 0.3s;
-    }
-    
-    .dark input:checked + label { /* conditional check while toggling */
-        background: var(--primaryColor);
-    }
-    
-    .dark input:checked + label:after {
-        left: calc(100% - 5px);
-        -webkit-transform: translateX(-100%);
-                transform: translateX(-100%);
-    }
-    
-    .dark label:active:after {
-        width: 45px;
-    }
-
     #carouselPortfolio{
         color: black;
     }
@@ -579,11 +540,21 @@ i.menu-mobile {
     background-color: var(--borderColor);
     padding: 5px;
     text-align: justify;
-    color: var(--fontColorPrimary);
+    color: var(--dropTextColor);
 }
 
 .drop li{
     border-radius: 20px;
+}
+
+.drop .dropdown-item{
+    color: var(--dropTextColor);
+}
+
+.drop .dropdown-item:hover,
+.drop .dropdown-item:focus{
+    color: var(--dropTextColor);
+    background-color: var(--dropHoverOverlay);
 }
 .dropdown-toggle{
     border-radius: 20px;
